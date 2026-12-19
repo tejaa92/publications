@@ -32,7 +32,7 @@ DOCS = [
         "Version DOI: 10.5281/zenodo.23648012",
         "Concept DOI (all versions): 10.5281/zenodo.23648011",
         "License: CC BY 4.0", "", "Abstract", "",
-        "A synthetic dataset for studying multi-site industrial IoT deployment planning and rollout sequencing: 240 sites across 8 regions in 5 rollout waves. Synthetic data only; no claim of external adoption or production use is made.", "",
+        "A synthetic dataset for studying multi-site industrial IoT deployment planning and rollout sequencing: 240 sites across 5 region bands (north, south, east, west, central) in 4 rollout waves. Synthetic data only; no claim of external adoption or production use is made.", "",
         "Keywords: industrial IoT; multi-site deployment; rollout sequencing; synthetic dataset; deployment planning", "",
         "How to cite: Chayanam, Surya Teja (2026). SYNDEPLOY-240 (v1.1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.23648012",
         "Canonical page: https://tejaa92.github.io/publications/syndeploy-240/",

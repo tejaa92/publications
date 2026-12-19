@@ -9,7 +9,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 1083 >>
+<< /Length 1126 >>
 stream
 BT
 /F1 11 Tf
@@ -43,9 +43,9 @@ T*
 T*
 (A synthetic dataset for studying multi-site industrial IoT deployment planning and rollout) Tj
 T*
-(sequencing: 240 sites across 8 regions in 5 rollout waves. Synthetic data only; no claim of) Tj
+(sequencing: 240 sites across 5 region bands \(north, south, east, west, central\) in 4 rollout) Tj
 T*
-(external adoption or production use is made.) Tj
+(waves. Synthetic data only; no claim of external adoption or production use is made.) Tj
 T*
 () Tj
 T*
@@ -76,10 +76,10 @@ xref
 0000000058 00000 n 
 0000000115 00000 n 
 0000000241 00000 n 
-0000001376 00000 n 
-0000001446 00000 n 
+0000001419 00000 n 
+0000001489 00000 n 
 trailer
 << /Size 7 /Root 1 0 R /Info 6 0 R >>
 startxref
-1520
+1563
 %%EOF
