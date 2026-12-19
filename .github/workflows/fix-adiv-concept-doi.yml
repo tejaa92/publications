@@ -1,0 +1,22 @@
+name: Fix ADIV concept DOI
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace wrong concept DOI and regenerate PDFs
+        run: |
+          grep -rl '23649337' --include='*.html' --include='*.bib' --include='*.md' --include='*.py' --include='*.xml' . | grep -v '^./.github/workflows/fix-adiv-concept-doi.yml$' | xargs -r sed -i 's/23649337/25316554/g'
+          python3 tools/generate_descriptor_pdfs.py
+          grep -rn '25316554' index.html multi-site-decision-governance/index.html publications.bib multi-site-decision-governance/multi-site-decision-governance.bib README.md tools/generate_descriptor_pdfs.py
+          ! grep -rn '23649337' index.html multi-site-decision-governance/ publications.bib README.md tools/ || exit 1
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Correct ADIV concept DOI to 25316554 everywhere and regenerate PDFs" && git push; fi
