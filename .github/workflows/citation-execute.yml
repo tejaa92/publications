@@ -1,0 +1,38 @@
+name: citation-execute
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply meta, IndexNow key, extract benchmarks, commit
+        run: |
+          set -e
+          KEY=7c4e9a1b8d2f4056a9c3e7b1d5f80264
+          printf '%s' "$KEY" > "$KEY.txt"
+          grep -q 'google-site-verification' index.html || sed -i 's|<head>|<head>\n<meta name="google-site-verification" content="VlwTB4K96hzmAZaBVAqOe2iSUSXEQUga6VFRInFMYdY" />|' index.html
+          grep -q 'google-site-verification' index.html
+          if [ -f benchmarks/public-release.zip ]; then unzip -o benchmarks/public-release.zip -d benchmarks/ && rm benchmarks/public-release.zip; fi
+          find benchmarks -type f | sort
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Citation execute: verification meta, IndexNow key, benchmark package (repo-only, no tag)"
+          git push
+      - name: Wait for Pages and POST IndexNow
+        run: |
+          set -e
+          KEY=7c4e9a1b8d2f4056a9c3e7b1d5f80264
+          for i in $(seq 1 60); do if curl -fs "https://tejaa92.github.io/publications/$KEY.txt" | grep -q "$KEY"; then echo "key live"; break; fi; sleep 10; done
+          curl -fs "https://tejaa92.github.io/publications/$KEY.txt" | grep -q "$KEY"
+          curl -fs https://tejaa92.github.io/publications/ | grep -q 'google-site-verification'
+          cat > /tmp/indexnow.json <<JSON
+          {"host":"tejaa92.github.io","key":"7c4e9a1b8d2f4056a9c3e7b1d5f80264","keyLocation":"https://tejaa92.github.io/publications/7c4e9a1b8d2f4056a9c3e7b1d5f80264.txt","urlList":["https://tejaa92.github.io/publications/","https://tejaa92.github.io/publications/multi-site-decision-governance/","https://tejaa92.github.io/publications/multi-site-decision-governance/multi-site-decision-governance.pdf","https://tejaa92.github.io/publications/andonlife-6000/","https://tejaa92.github.io/publications/andonlife-6000/andonlife-6000.pdf","https://tejaa92.github.io/publications/syndeploy-240/","https://tejaa92.github.io/publications/syndeploy-240/syndeploy-240.pdf"]}
+          JSON
+          code=$(curl -s -o /tmp/indexnow.out -w '%{http_code}' -X POST -H 'Content-Type: application/json; charset=utf-8' --data @/tmp/indexnow.json https://api.indexnow.org/indexnow)
+          echo "IndexNow HTTP $code"
+          cat /tmp/indexnow.out; echo
+          test "$code" = "200" -o "$code" = "202"
