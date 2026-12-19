@@ -6,7 +6,7 @@ DOCS = [
         "Multi-Site Decision Governance", "", "Surya Teja Chayanam", "ORCID: 0009-0006-1284-0770", "",
         "Software, v0.1.1. Published 17 December 2026. Zenodo.",
         "Version DOI: 10.5281/zenodo.25316555",
-        "Concept DOI (all versions): 10.5281/zenodo.23649337",
+        "Concept DOI (all versions): 10.5281/zenodo.25316554",
         "License: Apache-2.0", "", "Abstract", "",
         "Generic decision-rights and ADIV (Authority, Disposition, Implementation, Verification) templates with synthetic examples only. No deployment or adoption is claimed.", "",
         "Keywords: ADIV; Authority Disposition Implementation Verification; decision governance; decision provenance; deployment governance; Industrial IoT; multi-site operations; decision records", "",
