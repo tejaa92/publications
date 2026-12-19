@@ -1,0 +1,18 @@
+name: Regenerate descriptor PDFs
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate descriptor PDFs with verified metadata
+        run: python3 tools/generate_descriptor_pdfs.py
+      - name: Commit regenerated PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add multi-site-decision-governance/multi-site-decision-governance.pdf andonlife-6000/andonlife-6000.pdf syndeploy-240/syndeploy-240.pdf
+          if git diff --cached --quiet; then echo "No PDF changes"; else git commit -m "Regenerate descriptor PDFs with verified metadata" && git push; fi
