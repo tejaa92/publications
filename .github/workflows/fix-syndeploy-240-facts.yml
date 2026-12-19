@@ -1,0 +1,26 @@
+name: Fix SYNDEPLOY-240 region bands and rollout waves
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Correct SYNDEPLOY-240 facts and regenerate descriptor PDF
+        run: |
+          set -e
+          sed -i 's/240 sites across 8 regions in 5 rollout waves/240 sites across 5 region bands (north, south, east, west, central) in 4 rollout waves/g' syndeploy-240/index.html tools/generate_descriptor_pdfs.py
+          python3 tools/generate_descriptor_pdfs.py
+          test "$(grep -c '5 region bands (north, south, east, west, central) in 4 rollout waves' syndeploy-240/index.html)" = "2"
+          grep -q '5 region bands (north, south, east, west, central) in 4 rollout waves' tools/generate_descriptor_pdfs.py
+          grep -a -q '5 region bands' syndeploy-240/syndeploy-240.pdf
+          ! grep -rn '8 regions' syndeploy-240/ tools/
+          ! grep -rn '5 rollout waves' syndeploy-240/ tools/
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add syndeploy-240/index.html syndeploy-240/syndeploy-240.pdf tools/generate_descriptor_pdfs.py
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Correct SYNDEPLOY-240 facts: 240 sites across 5 region bands in 4 rollout waves" && git push; fi
