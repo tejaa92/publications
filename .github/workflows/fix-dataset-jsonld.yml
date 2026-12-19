@@ -1,0 +1,54 @@
+name: Fix Dataset JSON-LD (ANDONLIFE-6000, SYNDEPLOY-240)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace Dataset JSON-LD with valid required/recommended fields
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, pathlib, re
+          NEW = {
+              "andonlife-6000/index.html": '{"@context":"https://schema.org","@type":"Dataset","abstract":"A synthetic andon event-lifecycle dataset of 6,000 records for exception-management research. Synthetic data only; no claim of external adoption or production use is made.","author":{"@type":"Person","identifier":"https://orcid.org/0009-0006-1284-0770","name":"Surya Teja Chayanam"},"citation":"Chayanam, Surya Teja (2026). ANDONLIFE-6000: A Synthetic Andon Event-Lifecycle Dataset for Exception-Management Research (v3) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25312430","creator":{"@type":"Person","identifier":"https://orcid.org/0009-0006-1284-0770","name":"Surya Teja Chayanam","sameAs":"https://orcid.org/0009-0006-1284-0770"},"dateModified":"2026-12-19","datePublished":"2026-12-16","description":"A synthetic andon event-lifecycle dataset of 6,000 records for exception-management research, covering event creation, acknowledgement, escalation and resolution. Synthetic data only; no claim of external adoption or production use is made.","distribution":[{"@type":"DataDownload","contentUrl":"https://tejaa92.github.io/publications/andonlife-6000/andonlife-6000.pdf","encodingFormat":"application/pdf","name":"ANDONLIFE-6000 descriptor PDF"},{"@type":"DataDownload","contentUrl":"https://doi.org/10.5281/zenodo.25312430","name":"ANDONLIFE-6000 dataset record on Zenodo (v3)"}],"identifier":"https://doi.org/10.5281/zenodo.25312430","inLanguage":"en","includedInDataCatalog":{"@type":"DataCatalog","name":"Zenodo","url":"https://zenodo.org/"},"isAccessibleForFree":true,"keywords":"andon, exception management, event lifecycle, synthetic dataset, manufacturing operations","license":"https://creativecommons.org/licenses/by/4.0/","name":"ANDONLIFE-6000: A Synthetic Andon Event-Lifecycle Dataset for Exception-Management Research","publisher":{"@type":"Organization","name":"Zenodo","url":"https://zenodo.org/"},"sameAs":"https://doi.org/10.5281/zenodo.23649336","url":"https://tejaa92.github.io/publications/andonlife-6000/","version":"v3"}',
+              "syndeploy-240/index.html": '{"@context":"https://schema.org","@type":"Dataset","abstract":"A synthetic dataset for studying multi-site industrial IoT deployment planning and rollout sequencing: 240 sites across 5 region bands (north, south, east, west, central) in 4 rollout waves. Synthetic data only; no claim of external adoption or production use is made.","author":{"@type":"Person","identifier":"https://orcid.org/0009-0006-1284-0770","name":"Surya Teja Chayanam"},"citation":"Chayanam, Surya Teja (2026). SYNDEPLOY-240: A Synthetic Multi-Site Industrial IoT Deployment Planning Dataset for Rollout Sequencing Research (v1.1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.23648012","creator":{"@type":"Person","identifier":"https://orcid.org/0009-0006-1284-0770","name":"Surya Teja Chayanam","sameAs":"https://orcid.org/0009-0006-1284-0770"},"dateModified":"2026-12-19","datePublished":"2026-10-25","description":"A synthetic dataset for studying multi-site industrial IoT deployment planning and rollout sequencing: 240 sites across 5 region bands (north, south, east, west, central) in 4 rollout waves, with site readiness, sequencing constraints and rollout planning tables. Synthetic data only; no claim of external adoption or production use is made.","distribution":[{"@type":"DataDownload","contentUrl":"https://tejaa92.github.io/publications/syndeploy-240/syndeploy-240.pdf","encodingFormat":"application/pdf","name":"SYNDEPLOY-240 descriptor PDF"},{"@type":"DataDownload","contentUrl":"https://doi.org/10.5281/zenodo.23648012","name":"SYNDEPLOY-240 dataset record on Zenodo (v1.1.0)"}],"identifier":"https://doi.org/10.5281/zenodo.23648012","inLanguage":"en","includedInDataCatalog":{"@type":"DataCatalog","name":"Zenodo","url":"https://zenodo.org/"},"isAccessibleForFree":true,"keywords":"industrial IoT, multi-site deployment, rollout sequencing, synthetic dataset, deployment planning","license":"https://creativecommons.org/licenses/by/4.0/","name":"SYNDEPLOY-240: A Synthetic Multi-Site Industrial IoT Deployment Planning Dataset for Rollout Sequencing Research","publisher":{"@type":"Organization","name":"Zenodo","url":"https://zenodo.org/"},"sameAs":"https://doi.org/10.5281/zenodo.23648011","url":"https://tejaa92.github.io/publications/syndeploy-240/","version":"1.1.0"}',
+          }
+          for path, raw in NEW.items():
+              data = json.loads(raw)
+              assert data["@type"] == "Dataset" and data["name"]
+              assert 50 <= len(data["description"]) <= 5000, "description required 50-5000"
+              assert data["url"].startswith("https://tejaa92.github.io/publications/")
+              assert data["creator"]["name"] and "orcid.org/0009-0006-1284-0770" in data["creator"]["sameAs"]
+              assert data["license"] and data["identifier"]
+              assert data["distribution"] and all(d["contentUrl"] for d in data["distribution"])
+              p = pathlib.Path(path)
+              html = p.read_text()
+              new_html, n = re.subn(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + raw + '</script>', html, count=1, flags=re.S)
+              assert n == 1, f"JSON-LD block not found exactly once in {path}"
+              p.write_text(new_html)
+              print(path, "JSON-LD replaced and validated")
+          PY
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path("sitemap.xml")
+          xml = p.read_text()
+          for slug in ("andonlife-6000", "syndeploy-240"):
+              xml, n = re.subn(r"(<loc>https://tejaa92\.github\.io/publications/" + slug + r"/</loc><lastmod>)[0-9-]{10}(</lastmod>)", r"\g<1>2026-12-19\g<2>", xml)
+              assert n == 1, slug
+          p.write_text(xml)
+          print("sitemap lastmod bumped for both dataset pages")
+          PY
+          grep -q '"description"' andonlife-6000/index.html syndeploy-240/index.html
+          grep -q '"creator"' andonlife-6000/index.html syndeploy-240/index.html
+          grep -q '5 region bands (north, south, east, west, central) in 4 rollout waves' syndeploy-240/index.html
+          ! grep -rn '8 regions' andonlife-6000/ syndeploy-240/
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add andonlife-6000/index.html syndeploy-240/index.html sitemap.xml
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Fix Dataset JSON-LD: add required description, creator, url, distribution" && git push; fi
