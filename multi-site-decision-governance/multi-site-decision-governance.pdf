@@ -1,0 +1,60 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1879 >>
+stream
+BT /F2 15 Tf 56 756 Td (Multi-Site Decision Governance) Tj ET
+BT /F2 12 Tf 56 723 Td (Surya Teja Chayanam) Tj ET
+BT /F1 11 Tf 56 707 Td (ORCID: 0009-0006-1284-0770) Tj ET
+BT /F1 11 Tf 56 692 Td (Software, version 0.1.1. Published 17 December 2026. Zenodo. License CC BY 4.0.) Tj ET
+BT /F1 11 Tf 56 671 Td (DOI: https://doi.org/10.5281/zenodo.25316555) Tj ET
+BT /F1 11 Tf 56 656 Td (Canonical page: https://tejaa92.github.io/publications/multi-site-decision-governance/) Tj ET
+BT /F2 13 Tf 56 623 Td (Abstract) Tj ET
+BT /F1 11 Tf 56 606 Td (An auditable practitioner toolkit for multi-site decision governance. It provides ADIV) Tj ET
+BT /F1 11 Tf 56 591 Td (\(Authority, Dependency, Incentive, Velocity\) decision diagnostics, a decision record) Tj ET
+BT /F1 11 Tf 56 576 Td (template, deployment sequencing guidance, and post-implementation benefit validation for) Tj ET
+BT /F1 11 Tf 56 561 Td (organizations rolling out systems across multiple sites. The toolkit is designed so that) Tj ET
+BT /F1 11 Tf 56 546 Td (each governance decision, its rationale, its dependencies and its expected benefits can) Tj ET
+BT /F1 11 Tf 56 531 Td (be recorded, reviewed and checked after implementation.) Tj ET
+BT /F2 13 Tf 56 498 Td (Keywords) Tj ET
+BT /F1 11 Tf 56 481 Td (decision governance; multi-site deployment; ADIV; decision diagnostics; deployment) Tj ET
+BT /F1 11 Tf 56 466 Td (sequencing; benefit validation; industrial IoT) Tj ET
+BT /F2 13 Tf 56 433 Td (How to cite) Tj ET
+BT /F1 11 Tf 56 416 Td (Chayanam, Surya Teja \(2026\). Multi-Site Decision Governance \(Version 0.1.1\) [Software].) Tj ET
+BT /F1 11 Tf 56 401 Td (Zenodo. https://doi.org/10.5281/zenodo.25316555) Tj ET
+BT /F1 11 Tf 56 374 Td (This is the descriptor PDF for the DOI-registered work above. The full work, its files) Tj ET
+BT /F1 11 Tf 56 359 Td (and its version history are available at the DOI link.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Title (Multi-Site Decision Governance) /Author (Surya Teja Chayanam) /Subject (An auditable practitioner toolkit for multi-site decision governance. It provides ADIV \(Authority, Dependency, Incentive, Velocity\) decision diagnostics, a decision record template) /Keywords (decision governance; multi-site deployment; ADIV; decision diagnostics; deployment sequencing; benefit validation; industrial IoT) /Creator (tejaa92/publications) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002181 00000 n 
+0000002251 00000 n 
+0000002326 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+2785
+%%EOF

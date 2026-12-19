@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2076 >>
+stream
+BT /F2 15 Tf 56 756 Td (SYNDEPLOY-240: A Synthetic Multi-Site Industrial IoT) Tj ET
+BT /F2 15 Tf 56 737 Td (Deployment Planning Dataset for Rollout Sequencing) Tj ET
+BT /F2 15 Tf 56 718 Td (Research) Tj ET
+BT /F2 12 Tf 56 685 Td (Surya Teja Chayanam) Tj ET
+BT /F1 11 Tf 56 669 Td (ORCID: 0009-0006-1284-0770) Tj ET
+BT /F1 11 Tf 56 654 Td (Dataset. Published 11 December 2026. Zenodo. License CC BY 4.0.) Tj ET
+BT /F1 11 Tf 56 633 Td (DOI: https://doi.org/10.5281/zenodo.23648012) Tj ET
+BT /F1 11 Tf 56 618 Td (Canonical page: https://tejaa92.github.io/publications/syndeploy-240/) Tj ET
+BT /F2 13 Tf 56 585 Td (Abstract) Tj ET
+BT /F1 11 Tf 56 568 Td (SYNDEPLOY-240 is a synthetic multi-site industrial IoT deployment planning dataset for) Tj ET
+BT /F1 11 Tf 56 553 Td (rollout sequencing research. It describes 240 candidate industrial sites with attributes) Tj ET
+BT /F1 11 Tf 56 538 Td (for site readiness, infrastructure and dependency constraints, deployment risk, cost,) Tj ET
+BT /F1 11 Tf 56 523 Td (expected benefit and sequencing priority. The dataset supports reproducible research on) Tj ET
+BT /F1 11 Tf 56 508 Td (how multi-site rollouts should be ordered when sites differ in readiness, risk and) Tj ET
+BT /F1 11 Tf 56 493 Td (value. All records are synthetic and do not describe real facilities.) Tj ET
+BT /F2 13 Tf 56 460 Td (Keywords) Tj ET
+BT /F1 11 Tf 56 443 Td (industrial IoT; multi-site deployment; rollout sequencing; synthetic dataset; deployment) Tj ET
+BT /F1 11 Tf 56 428 Td (planning; site readiness) Tj ET
+BT /F2 13 Tf 56 395 Td (How to cite) Tj ET
+BT /F1 11 Tf 56 378 Td (Chayanam, Surya Teja \(2026\). SYNDEPLOY-240: A Synthetic Multi-Site Industrial IoT) Tj ET
+BT /F1 11 Tf 56 363 Td (Deployment Planning Dataset for Rollout Sequencing Research [Data set]. Zenodo.) Tj ET
+BT /F1 11 Tf 56 348 Td (https://doi.org/10.5281/zenodo.23648012) Tj ET
+BT /F1 11 Tf 56 321 Td (This is the descriptor PDF for the DOI-registered work above. The full work, its files) Tj ET
+BT /F1 11 Tf 56 306 Td (and its version history are available at the DOI link.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Title (SYNDEPLOY-240: A Synthetic Multi-Site Industrial IoT Deployment Planning Dataset for Rollout Sequencing Research) /Author (Surya Teja Chayanam) /Subject (SYNDEPLOY-240 is a synthetic multi-site industrial IoT deployment planning dataset for rollout sequencing research. It describes 240 candidate industrial sites with attributes for ) /Keywords (industrial IoT; multi-site deployment; rollout sequencing; synthetic dataset; deployment planning; site readiness) /Creator (tejaa92/publications) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002378 00000 n 
+0000002448 00000 n 
+0000002523 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+3046
+%%EOF

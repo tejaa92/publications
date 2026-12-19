@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2101 >>
+stream
+BT /F2 15 Tf 56 756 Td (ANDONLIFE-6000: A Synthetic Andon Event-Lifecycle Dataset) Tj ET
+BT /F2 15 Tf 56 737 Td (for Exception-Management Research) Tj ET
+BT /F2 12 Tf 56 704 Td (Surya Teja Chayanam) Tj ET
+BT /F1 11 Tf 56 688 Td (ORCID: 0009-0006-1284-0770) Tj ET
+BT /F1 11 Tf 56 673 Td (Dataset, version 3. Published 16 December 2026. Zenodo. License CC BY 4.0.) Tj ET
+BT /F1 11 Tf 56 652 Td (DOI: https://doi.org/10.5281/zenodo.25312430) Tj ET
+BT /F1 11 Tf 56 637 Td (Canonical page: https://tejaa92.github.io/publications/andonlife-6000/) Tj ET
+BT /F2 13 Tf 56 604 Td (Abstract) Tj ET
+BT /F1 11 Tf 56 587 Td (ANDONLIFE-6000 is a synthetic andon event-lifecycle dataset for exception-management) Tj ET
+BT /F1 11 Tf 56 572 Td (research. It contains 6,000 simulated andon events and models the full lifecycle of a) Tj ET
+BT /F1 11 Tf 56 557 Td (production exception - detection, escalation, acknowledgement, containment, resolution) Tj ET
+BT /F1 11 Tf 56 542 Td (and closure - together with event severity, timing, ownership and outcome attributes.) Tj ET
+BT /F1 11 Tf 56 527 Td (The dataset supports reproducible research on exception management, escalation policy) Tj ET
+BT /F1 11 Tf 56 512 Td (and incident response without exposing operational data from real production) Tj ET
+BT /F1 11 Tf 56 497 Td (environments. All records are synthetic.) Tj ET
+BT /F2 13 Tf 56 464 Td (Keywords) Tj ET
+BT /F1 11 Tf 56 447 Td (andon; exception management; event lifecycle; synthetic dataset; manufacturing;) Tj ET
+BT /F1 11 Tf 56 432 Td (escalation; incident response) Tj ET
+BT /F2 13 Tf 56 399 Td (How to cite) Tj ET
+BT /F1 11 Tf 56 382 Td (Chayanam, Surya Teja \(2026\). ANDONLIFE-6000: A Synthetic Andon Event-Lifecycle Dataset) Tj ET
+BT /F1 11 Tf 56 367 Td (for Exception-Management Research \(Version 3\) [Data set]. Zenodo.) Tj ET
+BT /F1 11 Tf 56 352 Td (https://doi.org/10.5281/zenodo.25312430) Tj ET
+BT /F1 11 Tf 56 325 Td (This is the descriptor PDF for the DOI-registered work above. The full work, its files) Tj ET
+BT /F1 11 Tf 56 310 Td (and its version history are available at the DOI link.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Title (ANDONLIFE-6000: A Synthetic Andon Event-Lifecycle Dataset for Exception-Management Research) /Author (Surya Teja Chayanam) /Subject (ANDONLIFE-6000 is a synthetic andon event-lifecycle dataset for exception-management research. It contains 6,000 simulated andon events and models the full lifecycle of a productio) /Keywords (andon; exception management; event lifecycle; synthetic dataset; manufacturing; escalation; incident response) /Creator (tejaa92/publications) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002403 00000 n 
+0000002473 00000 n 
+0000002548 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+3046
+%%EOF
