@@ -1,0 +1,27 @@
+{
+  "artifact": "Multi-Site Decision Governance (ADIV) v0.1.1, DOI 10.5281/zenodo.25316555, Apache-2.0",
+  "decision_type": "synthetic threshold-change recommendation",
+  "gates": {
+    "authority": {
+      "note": "Proposer role permitted for this decision type within boundary version stated on record; stop role named.",
+      "status": "passed"
+    },
+    "disposition": {
+      "note": "Named human approver role accepted with reason and timestamp before implementation.",
+      "status": "passed"
+    },
+    "implementation": {
+      "note": "Action taken matched decided action; no deviation recorded.",
+      "status": "passed"
+    },
+    "verification": {
+      "note": "Observed outcome did not match expected outcome at check time. Failure kept visible; record reopened for human disposition. Not auto-approved, not closed as success.",
+      "status": "failed"
+    }
+  },
+  "human_stop": "Named stop role retained throughout; autonomy never removed the human stop.",
+  "lesson": "A structurally complete record may document a failed gate. Honest failure is the point of the Verification gate.",
+  "record_id": "SYNTH-EXAMPLE-FAILED-VERIFICATION-001",
+  "site_scope": "Synthetic Plant C (invented)",
+  "synthetic_notice": "Fully synthetic teaching example. Invented plant, roles, identifiers, dates and outcome. Illustrates record structure only; no deployment, adoption, effectiveness or safety is claimed. Validate against schema/decision-record.schema.json with tools/validate.py before any public use; field names illustrative until that check passes."
+}

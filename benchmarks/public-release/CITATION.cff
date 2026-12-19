@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this toolkit, please cite it as below."
+type: software
+title: "Multi-Site Decision Governance"
+abstract: "Generic decision-rights and ADIV (Authority, Disposition, Implementation, Verification) templates with synthetic examples only. No deployment or adoption is claimed."
+authors:
+  - family-names: Chayanam
+    given-names: Surya Teja
+    orcid: "https://orcid.org/0009-0006-1284-0770"
+version: 0.1.1
+date-released: "2026-12-16"
+doi: "10.5281/zenodo.25316555"
+url: "https://doi.org/10.5281/zenodo.25316555"
+repository-code: "https://github.com/tejaa92/multi-site-decision-governance"
+license: Apache-2.0
+keywords:
+  - ADIV
+  - decision governance
+  - decision rights
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25316555"
+    description: "Version DOI for v0.1.1 (archived on Zenodo 2026-12-17). Cite this for the exact version used."
+  - type: doi
+    value: "10.5281/zenodo.25316554"
+    description: "Concept DOI. Always resolves to the latest version."

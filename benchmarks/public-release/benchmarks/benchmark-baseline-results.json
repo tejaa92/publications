@@ -1,0 +1,45 @@
+{
+  "label": "Synthetic benchmark - generator/rubric recovery only, not real-world performance",
+  "A1_temporal": {
+    "n_train": 3971,
+    "n_test": 1012,
+    "global_median_MAE": 41.06,
+    "category_median_MAE": 36.55,
+    "category_x_trigger_median_MAE": 36.51
+  },
+  "A2_temporal": {
+    "test_prevalence": 0.2974,
+    "constant_AUPRC": 0.2974,
+    "category_rate_AUPRC": 0.4137,
+    "note": "constant-score AUPRC equals prevalence under tie handling"
+  },
+  "S2_composite_mismatches": 0,
+  "S1_repeated5foldx10": {
+    "sim_onboarding_weeks": {
+      "global_mean_MAE": 2.19,
+      "tier_mean_MAE": 2.109
+    },
+    "sim_blocker_events": {
+      "global_mean_MAE": 1.654,
+      "tier_mean_MAE": 1.497
+    },
+    "sim_data_completeness_pct": {
+      "global_mean_MAE": 6.636,
+      "tier_mean_MAE": 6.133
+    },
+    "sim_adoption_6mo_pct": {
+      "global_mean_MAE": 8.247,
+      "tier_mean_MAE": 7.753
+    }
+  },
+  "hashes": {
+    "andonlife6000_events.csv": "a04b8f25e39ad40f0d8dde50c08b3ee542fdef41e1e702077a44ab1c8f4849ed",
+    "syndeploy240_sites.csv": "a55592a8cefa01f467041ec8fa2e0f5838b46a51b84338cf301961ecf7c1a872"
+  },
+  "run_date": "2026-12-19",
+  "classification": "self",
+  "artifact_version_dois": {
+    "ANDONLIFE-6000": "10.5281/zenodo.25312430",
+    "SYNDEPLOY-240": "10.5281/zenodo.23648012"
+  }
+}

@@ -1,0 +1,8 @@
+date,task_id,artifact,version_doi,split,seed,method,metric,result,leakage_inputs_excluded,code_url,author,classification,label
+2026-12-19,A1,ANDONLIFE-6000,10.5281/zenodo.25312430,train_m1-8_test_m11-12,7,global_median,MAE_resolve_minutes,41.06,ack;close;downtime;escalated,,Surya Teja Chayanam,self,synthetic generator recovery only
+2026-12-19,A1,ANDONLIFE-6000,10.5281/zenodo.25312430,train_m1-8_test_m11-12,7,category_median,MAE_resolve_minutes,36.55,ack;close;downtime;escalated,,Surya Teja Chayanam,self,synthetic generator recovery only
+2026-12-19,A1,ANDONLIFE-6000,10.5281/zenodo.25312430,train_m1-8_test_m11-12,7,category_x_trigger_median,MAE_resolve_minutes,36.51,ack;close;downtime;escalated,,Surya Teja Chayanam,self,synthetic generator recovery only
+2026-12-19,A2,ANDONLIFE-6000,10.5281/zenodo.25312430,train_m1-8_test_m11-12,7,constant,AUPRC_escalation,0.2974,ack;close;downtime;resolve,,Surya Teja Chayanam,self,synthetic generator recovery only
+2026-12-19,A2,ANDONLIFE-6000,10.5281/zenodo.25312430,train_m1-8_test_m11-12,7,category_rate,AUPRC_escalation,0.4137,ack;close;downtime;resolve,,Surya Teja Chayanam,self,synthetic generator recovery only
+2026-12-19,S2,SYNDEPLOY-240,10.5281/zenodo.23648012,all_240,42,recompute_weighted_mean,composite_mismatches,0,sim_outcomes,,Surya Teja Chayanam,self,synthetic generator recovery only
+2026-12-19,S1,SYNDEPLOY-240,10.5281/zenodo.23648012,repeated_5fold_x10,42,tier_mean,MAE_sim_adoption_6mo_pct,7.753,assigned_wave;sim_other,,Surya Teja Chayanam,self,synthetic generator recovery only

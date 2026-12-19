@@ -1,0 +1,735 @@
+{
+  "schema_version": "1.0",
+  "title": "Dataset benchmark tasks: ANDONLIFE-6000, SYNDEPLOY-240, ADIV toolkit",
+  "date": "2026-12-19",
+  "status": "design_specification_plus_seeded_self_baselines",
+  "results_policy": "Seeded self baselines for A1, A2, S1, S2 were run 2026-12-19 and are logged in benchmark-baseline-results.json and benchmark-leaderboard.csv. No other task has a logged run; results remain null/TBD for every other task. Synthetic benchmark - generator/rubric recovery only, not real-world performance.",
+  "required_label": "Synthetic benchmark - generator/rubric recovery only, not real-world performance.",
+  "artifacts": [
+    {
+      "artifact_id": "ANDONLIFE-6000",
+      "type": "synthetic_dataset",
+      "synthetic": true,
+      "description": "6000 synthetic andon events, 40 synthetic facilities, 12 synthetic months. Ontology follows a documented eAndon workflow; all timings/outcomes simulated by the published generator. No real program figures used as seeds or parameters.",
+      "generation_seed": 7,
+      "generator": "generate_eandon_events.py",
+      "fields": [
+        "event_id",
+        "facility_id",
+        "facility_archetype",
+        "month",
+        "shift",
+        "category",
+        "trigger_source",
+        "ack_minutes",
+        "resolve_minutes",
+        "close_minutes",
+        "escalated",
+        "escalation_level",
+        "downtime_minutes",
+        "final_state"
+      ],
+      "deterministic_relationships": [
+        "escalated forced when resolve_minutes > 120; escalation_level 2 when resolve_minutes > 240",
+        "close_minutes = resolve_minutes + lognormal administrative lag (median 18 min)",
+        "downtime_minutes nonzero only for category equipment_downtime",
+        "final_state is closed for all records"
+      ]
+    },
+    {
+      "artifact_id": "SYNDEPLOY-240",
+      "type": "synthetic_dataset",
+      "synthetic": true,
+      "description": "240 synthetic site records. Every sim_ outcome simulated by the published generation model. No record describes a real site, company, plant, or program. Source record: Zenodo version DOI 10.5281/zenodo.23648012, concept DOI 10.5281/zenodo.23648011 (verified 2026-12-18).",
+      "generation_seed": 42,
+      "generator": "generate_dataset.py",
+      "fields": [
+        "site_id",
+        "plant_archetype",
+        "size_band",
+        "region_band",
+        "production_lines",
+        "equipment_count",
+        "avg_equipment_age_years",
+        "pct_equipment_network_ready",
+        "historian_present",
+        "mes_present",
+        "erp_present",
+        "network_score",
+        "data_quality_score",
+        "ot_security_score",
+        "leadership_engagement_score",
+        "workforce_readiness_score",
+        "change_capacity_score",
+        "maintenance_maturity_1_5",
+        "prior_pilot",
+        "readiness_composite",
+        "readiness_tier",
+        "assigned_wave",
+        "sim_onboarding_weeks",
+        "sim_blocker_events",
+        "sim_data_completeness_pct",
+        "sim_adoption_6mo_pct"
+      ],
+      "deterministic_relationships": [
+        "readiness_composite is the weighted mean of the six readiness scores (0.20,0.20,0.15,0.15,0.15,0.15)",
+        "readiness_tier is a threshold rule on readiness_composite (high >=65, medium 50-64.9, low <50)",
+        "assigned_wave is a gated rule on readiness_composite and minimum dimension score",
+        "sim_ outcomes are published functions of readiness plus Gaussian noise"
+      ]
+    },
+    {
+      "artifact_id": "ADIV-toolkit",
+      "type": "governance_toolkit_not_a_dataset",
+      "synthetic_examples_only": true,
+      "description": "Multi-Site Decision Governance toolkit: ADIV (Authority, Disposition, Implementation, Verification) gates per decision record, JSON schemas, templates, two synthetic worked examples, tools/validate.py. Citation record states no deployment or adoption is claimed. Benchmarks test record conformance and gate-failure detection on a synthetic corpus still to be built.",
+      "generation_seed": null,
+      "objects": [
+        "decision-record schema",
+        "autonomy-boundary schema (zones: autonomous, approval_required, never_automated)",
+        "decision-rights table template",
+        "escalation log template",
+        "ADIV checklist template",
+        "two synthetic worked examples",
+        "tools/validate.py"
+      ],
+      "non_bending_rules": [
+        "Autonomy never removes the human stop (stop_roles never empty)",
+        "Time-limit expiry escalates, never auto-approves",
+        "Safety-relevant decisions always go to a human"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "A1",
+      "artifact": "ANDONLIFE-6000",
+      "name": "Resolve-time prediction at creation",
+      "kind": "regression",
+      "target": "resolve_minutes",
+      "inputs": [
+        "facility_archetype",
+        "month",
+        "shift",
+        "category",
+        "trigger_source"
+      ],
+      "excluded_inputs": [
+        "event_id",
+        "facility_id",
+        "close_minutes",
+        "escalated",
+        "escalation_level",
+        "downtime_minutes",
+        "final_state"
+      ],
+      "baselines": [
+        "global median",
+        "category median",
+        "category x trigger-source median",
+        "ridge on log target, one-hot inputs",
+        "random forest or gradient boosting, pre-registered hyperparameters"
+      ],
+      "metrics": [
+        "MAE",
+        "median absolute error",
+        "RMSE",
+        "log-scale MAE",
+        "80% and 95% prediction-interval coverage and width if intervals produced"
+      ],
+      "split_regimes": [
+        "A4 regimes"
+      ],
+      "required_subgroups": "category; trigger_source (manual vs automated)",
+      "notes": "Variant A1b at acknowledgment adds ack_minutes and is reported separately, never pooled with A1.",
+      "status": "seeded_self_baseline_run_2026-12-19",
+      "results": null
+    },
+    {
+      "task_id": "A2",
+      "artifact": "ANDONLIFE-6000",
+      "name": "Escalation-risk prediction at creation",
+      "kind": "binary_classification",
+      "target": "escalated",
+      "inputs": [
+        "facility_archetype",
+        "month",
+        "shift",
+        "category",
+        "trigger_source"
+      ],
+      "excluded_inputs": [
+        "event_id",
+        "facility_id",
+        "resolve_minutes",
+        "close_minutes",
+        "escalation_level",
+        "downtime_minutes",
+        "final_state"
+      ],
+      "baselines": [
+        "overall prevalence (constant)",
+        "category-specific rate",
+        "logistic regression, one-hot inputs"
+      ],
+      "metrics": [
+        "AUROC",
+        "AUPRC with test prevalence stated",
+        "Brier score",
+        "log loss",
+        "calibration intercept/slope and binned table",
+        "sensitivity at pre-registered false-positive rate"
+      ],
+      "split_regimes": [
+        "A4 regimes"
+      ],
+      "required_subgroups": "category, with safety separate",
+      "notes": "Label is partly a deterministic function of resolve_minutes; using it is leakage and invalidates the run. Variant A2b adds ack_minutes, reported separately.",
+      "status": "seeded_self_baseline_run_2026-12-19",
+      "results": null
+    },
+    {
+      "task_id": "A3",
+      "artifact": "ANDONLIFE-6000",
+      "name": "Acknowledgment-time prediction at creation",
+      "kind": "regression",
+      "target": "ack_minutes",
+      "inputs": [
+        "facility_archetype",
+        "month",
+        "shift",
+        "category",
+        "trigger_source"
+      ],
+      "excluded_inputs": [
+        "event_id",
+        "facility_id",
+        "resolve_minutes",
+        "close_minutes",
+        "escalated",
+        "escalation_level",
+        "downtime_minutes",
+        "final_state"
+      ],
+      "baselines": [
+        "global median",
+        "category median",
+        "category x trigger-source median",
+        "ridge on log target, one-hot inputs"
+      ],
+      "metrics": [
+        "MAE",
+        "median absolute error",
+        "RMSE",
+        "log-scale MAE"
+      ],
+      "split_regimes": [
+        "A4 regimes"
+      ],
+      "required_subgroups": "category; trigger_source",
+      "notes": "",
+      "status": "designed_not_run",
+      "results": null
+    },
+    {
+      "task_id": "A4",
+      "artifact": "ANDONLIFE-6000",
+      "name": "Generalization stress splits for A1-A3",
+      "kind": "split_regime_set",
+      "target": null,
+      "inputs": [],
+      "excluded_inputs": [
+        "facility_id as a feature in the facility-group regime"
+      ],
+      "baselines": [
+        "same baselines as the underlying task"
+      ],
+      "metrics": [
+        "same metrics as the underlying task, reported per regime and never averaged into one number"
+      ],
+      "split_regimes": [
+        "(a) random row split, reference only",
+        "(b) facility-group split, whole facilities held out",
+        "(c) temporal split train months 1-8, validation 9-10, test 11-12"
+      ],
+      "required_subgroups": [
+        "as underlying task"
+      ],
+      "notes": "Temporal regime tests behavior under the generator's rising automated-trigger share: a synthetic distribution shift by design, not observed drift.",
+      "status": "designed_not_run",
+      "results": null
+    },
+    {
+      "task_id": "A5",
+      "artifact": "ANDONLIFE-6000",
+      "name": "Ground-truth recovery and leakage audit",
+      "kind": "methods_audit",
+      "target": null,
+      "inputs": [
+        "released rows only during the exercise"
+      ],
+      "excluded_inputs": [
+        "generator during the exercise (revealed afterward for scoring)"
+      ],
+      "baselines": [
+        "not applicable - audit task"
+      ],
+      "metrics": [
+        "parameter error vs published generator values",
+        "checklist of traps identified and refused as prediction tasks"
+      ],
+      "split_regimes": [
+        "not applicable"
+      ],
+      "required_subgroups": "not applicable",
+      "notes": "Recover trigger multipliers, category ordering, escalation thresholds, mechanical resolve-close relationship, constant final_state. If the analyst read the published generator first, label as recovery with known generator, not discovery.",
+      "status": "designed_not_run",
+      "results": null
+    },
+    {
+      "task_id": "A6",
+      "artifact": "ANDONLIFE-6000",
+      "name": "Conditional downtime prediction",
+      "kind": "regression_subset",
+      "target": "downtime_minutes",
+      "inputs": [
+        "facility_archetype",
+        "month",
+        "shift",
+        "trigger_source"
+      ],
+      "excluded_inputs": [
+        "event_id",
+        "facility_id",
+        "ack_minutes",
+        "resolve_minutes",
+        "close_minutes",
+        "escalated",
+        "escalation_level",
+        "final_state"
+      ],
+      "baselines": [
+        "subset median",
+        "archetype median",
+        "ridge on log target"
+      ],
+      "metrics": [
+        "MAE",
+        "median absolute error",
+        "RMSE",
+        "log-scale MAE"
+      ],
+      "split_regimes": [
+        "A4 regimes"
+      ],
+      "required_subgroups": "facility_archetype; trigger_source",
+      "notes": "Restricted to category = equipment_downtime rows. Unrestricted downtime>0 or category-from-downtime tasks are deterministic leakage and banned.",
+      "status": "designed_not_run",
+      "results": null
+    },
+    {
+      "task_id": "S1",
+      "artifact": "SYNDEPLOY-240",
+      "name": "Simulated-outcome prediction, four separate targets",
+      "kind": "regression",
+      "target": [
+        "sim_onboarding_weeks",
+        "sim_blocker_events",
+        "sim_data_completeness_pct",
+        "sim_adoption_6mo_pct"
+      ],
+      "inputs": [
+        "site context",
+        "installed-base flags",
+        "maintenance_maturity_1_5",
+        "prior_pilot",
+        "S1-dim: six readiness scores",
+        "S1-comp: readiness_composite instead of the six scores"
+      ],
+      "excluded_inputs": [
+        "site_id",
+        "the other three sim_ outcomes",
+        "readiness_tier and assigned_wave in S1-dim",
+        "six scores and composite together in one variant"
+      ],
+      "baselines": [
+        "global mean",
+        "tier mean (S1-comp only, labelled as derived-tier use)",
+        "ridge regression",
+        "random forest, pre-registered settings"
+      ],
+      "metrics": [
+        "MAE",
+        "RMSE",
+        "R-squared with interval across repeats",
+        "Poisson deviance or count-scale MAE for sim_blocker_events"
+      ],
+      "split_regimes": [
+        "repeated stratified 5-fold, at least 10 repeats, stratify by archetype and tier",
+        "S5 leave-one-archetype-out"
+      ],
+      "required_subgroups": [
+        "plant_archetype"
+      ],
+      "notes": "n=240: single-split scores are unstable and small method differences are inconclusive. Outcomes are published functions of readiness plus noise, so S1 is function approximation against a known noise floor; a near-perfect score indicates leakage or noise overfitting.",
+      "status": "seeded_self_baseline_run_2026-12-19",
+      "results": null
+    },
+    {
+      "task_id": "S2",
+      "artifact": "SYNDEPLOY-240",
+      "name": "Rule replication audit",
+      "kind": "data_integrity_audit",
+      "target": [
+        "readiness_composite",
+        "readiness_tier",
+        "assigned_wave"
+      ],
+      "inputs": [
+        "six readiness scores"
+      ],
+      "excluded_inputs": [],
+      "baselines": [
+        "released columns"
+      ],
+      "metrics": [
+        "exact-match rate per column"
+      ],
+      "split_regimes": [
+        "not applicable - all 240 rows"
+      ],
+      "required_subgroups": "not applicable",
+      "notes": "Not a predictive benchmark. Machine-learning prediction of tier or wave from the scores re-learns a published deterministic rule and is banned as a benchmark claim.",
+      "status": "seeded_self_baseline_run_2026-12-19",
+      "results": null
+    },
+    {
+      "task_id": "S3",
+      "artifact": "SYNDEPLOY-240",
+      "name": "Rollout-sequencing under a frozen synthetic scenario",
+      "kind": "optimization",
+      "target": null,
+      "inputs": [
+        "site readiness and context",
+        "predicted simulated outcomes (not test-set true outcomes)"
+      ],
+      "excluded_inputs": [
+        "true sim_ outcomes for the entry (oracle only, labelled unattainable upper bound)",
+        "any silently invented cost column presented as dataset content"
+      ],
+      "baselines": [
+        "rank by readiness_composite",
+        "rank by tier then composite",
+        "released assigned_wave rule",
+        "random ordering, multiple seeds",
+        "greedy by predicted benefit under the frozen objective"
+      ],
+      "metrics": [
+        "objective value under frozen scenario",
+        "regret vs oracle using true sim_ outcomes",
+        "constraint violations (must be zero)",
+        "ordering stability across scenario perturbations and fresh generator seeds"
+      ],
+      "split_regimes": [
+        "scenario frozen in writing before any run"
+      ],
+      "required_subgroups": "plant_archetype; readiness_tier",
+      "notes": "Wave capacities, objective weights, and any cost term do not exist in the dataset; they are proposed synthetic scenario assumptions and must be labelled and frozen before runs. No result may be phrased as a recommended real rollout order.",
+      "status": "designed_not_run",
+      "results": null
+    },
+    {
+      "task_id": "S4",
+      "artifact": "SYNDEPLOY-240",
+      "name": "Readiness-score sensitivity and rank stability",
+      "kind": "robustness_audit",
+      "target": [
+        "site ranking",
+        "readiness_tier",
+        "assigned_wave"
+      ],
+      "inputs": [
+        "six readiness scores",
+        "pre-registered perturbations of composite weights and tier/wave thresholds"
+      ],
+      "excluded_inputs": [],
+      "baselines": [
+        "released weights and thresholds"
+      ],
+      "metrics": [
+        "Spearman rank correlation vs released ranking",
+        "Kendall rank correlation",
+        "tier flip rate",
+        "wave flip rate",
+        "share of sites with stable wave across all perturbations"
+      ],
+      "split_regimes": [
+        "not applicable - all 240 rows"
+      ],
+      "required_subgroups": "plant_archetype",
+      "notes": "Robustness audit of a judgment-based scoring rule, not validation that the weights are right for any real program.",
+      "status": "designed_not_run",
+      "results": null
+    },
+    {
+      "task_id": "S5",
+      "artifact": "SYNDEPLOY-240",
+      "name": "Archetype generalization for S1",
+      "kind": "split_regime_set",
+      "target": "as S1",
+      "inputs": [
+        "as S1"
+      ],
+      "excluded_inputs": [
+        "as S1"
+      ],
+      "baselines": [
+        "as S1"
+      ],
+      "metrics": [
+        "as S1, reported per held-out archetype, not only the mean"
+      ],
+      "split_regimes": [
+        "leave-one-archetype-out over discrete_assembly, machining, process, fabrication"
+      ],
+      "required_subgroups": [
+        "held-out archetype"
+      ],
+      "notes": "Synthetic archetype shift set by the generator, not evidence about real plant types.",
+      "status": "designed_not_run",
+      "results": null
+    },
+    {
+      "task_id": "D1",
+      "artifact": "ADIV-toolkit",
+      "name": "Schema and validator conformance",
+      "kind": "conformance_classification",
+      "target": "valid/invalid verdict per record",
+      "inputs": [
+        "synthetic decision records and autonomy-boundary records, valid and mutated-invalid"
+      ],
+      "excluded_inputs": [],
+      "baselines": [
+        "shipped tools/validate.py as reference",
+        "JSON-Schema-only check against the two schema files"
+      ],
+      "metrics": [
+        "exact verdict accuracy",
+        "precision and recall per mutation class"
+      ],
+      "split_regimes": [
+        "split by scenario-template family and decision type; hold out one mutation operator"
+      ],
+      "required_subgroups": [
+        "mutation class"
+      ],
+      "notes": "Mutation classes include missing required field, wrong type, disposition outside enum, empty stop_roles, non-positive time limit, autonomous zone without confidence threshold, approval-required zone without approver.",
+      "status": "designed_not_run",
+      "results": null
+    },
+    {
+      "task_id": "D2",
+      "artifact": "ADIV-toolkit",
+      "name": "Gate-failure detection",
+      "kind": "multi_label_classification",
+      "target": "per-gate pass/fail and defect class",
+      "inputs": [
+        "synthetic decision records with one planted defect each, plus clean controls"
+      ],
+      "excluded_inputs": [],
+      "baselines": [
+        "schema-only validation",
+        "shipped tools/validate.py",
+        "manual checklist by a rater blinded to planted labels (report inter-rater agreement if more than one rater)"
+      ],
+      "metrics": [
+        "per-gate and per-defect precision, recall, F1",
+        "false-pass rate on defective records (critical error, reported separately)",
+        "false-block rate on clean records"
+      ],
+      "split_regimes": [
+        "split by scenario-template family and decision type; hold out one template family and one mutation operator"
+      ],
+      "required_subgroups": [
+        "gate (Authority, Disposition, Implementation, Verification)",
+        "defect class"
+      ],
+      "notes": "The shipped validator checks only a subset of these defects by design; D2 measures that coverage gap and does not imply the toolkit claimed to catch them all. Proposed corpus minimum: 100 records per defect class and 50 clean records per decision type; final counts reported with the run.",
+      "status": "designed_not_run",
+      "results": null
+    },
+    {
+      "task_id": "D3",
+      "artifact": "ADIV-toolkit",
+      "name": "Autonomy-zone classification",
+      "kind": "classification",
+      "target": "zone: autonomous, approval_required, or never_automated",
+      "inputs": [
+        "synthetic decision scenarios: decision type, scope, impact, reversibility, safety relevance, confidence, evidence available"
+      ],
+      "excluded_inputs": [],
+      "baselines": [
+        "always approval_required",
+        "rule list encoding the three non-bending rules",
+        "frozen rubric applied by a blinded human rater"
+      ],
+      "metrics": [
+        "macro-F1",
+        "per-zone recall",
+        "safety-critical error rate: never_automated classified as autonomous (zero-tolerance gate)"
+      ],
+      "split_regimes": [
+        "split by scenario-template family and decision type"
+      ],
+      "required_subgroups": [
+        "zone",
+        "safety relevance"
+      ],
+      "notes": "Rubric written and frozen before corpus labelling; safety-relevant scenarios are never_automated by rule. Any safety-critical error fails the entry regardless of overall score.",
+      "status": "designed_not_run",
+      "results": null
+    },
+    {
+      "task_id": "D4",
+      "artifact": "ADIV-toolkit",
+      "name": "Escalation-trigger detection",
+      "kind": "classification",
+      "target": "trigger fired or not, and which trigger",
+      "inputs": [
+        "synthetic record streams with planted trigger conditions"
+      ],
+      "excluded_inputs": [],
+      "baselines": [
+        "expiry-only rule",
+        "no-escalation (never fire), to expose the base rate"
+      ],
+      "metrics": [
+        "per-trigger precision and recall",
+        "false-escalation rate on clean streams",
+        "detection latency in records, not wall-clock time"
+      ],
+      "split_regimes": [
+        "split by scenario-template family and decision type"
+      ],
+      "required_subgroups": [
+        "trigger type"
+      ],
+      "notes": "Triggers: low confidence, high impact, repeated recommendations, missing evidence, expired approval, conflicting recommendations.",
+      "status": "designed_not_run",
+      "results": null
+    },
+    {
+      "task_id": "D5",
+      "artifact": "ADIV-toolkit",
+      "name": "Audit reconstruction from partial records",
+      "kind": "set_prediction",
+      "target": "missing evidence items per gate; closable or not",
+      "inputs": [
+        "synthetic decision records with fields withheld or evidence references removed"
+      ],
+      "excluded_inputs": [],
+      "baselines": [
+        "ADIV checklist template applied literally",
+        "schema-required-fields-only check"
+      ],
+      "metrics": [
+        "exact-set match rate",
+        "per-item precision and recall",
+        "unsafe-close rate (critical error, reported separately)"
+      ],
+      "split_regimes": [
+        "split by scenario-template family and decision type"
+      ],
+      "required_subgroups": [
+        "gate",
+        "missing-item type"
+      ],
+      "notes": "",
+      "status": "designed_not_run",
+      "results": null
+    }
+  ],
+  "baseline_rules": [
+    "Every entry is reported next to its simplest baseline; an entry that does not beat it is reported as not beating it, not omitted.",
+    "Baselines are fitted on the training split only, with the same preprocessing rules as entries.",
+    "Hyperparameters are pre-registered or tuned by nested cross-validation inside training data; tuning on the test split invalidates the run.",
+    "No expected scores are stated in this specification, so later results cannot be anchored to invented numbers."
+  ],
+  "splits_and_seeds": {
+    "seed_types": [
+      "dataset generation seed",
+      "split seed",
+      "model seed"
+    ],
+    "generation_seeds": {
+      "ANDONLIFE-6000": 7,
+      "SYNDEPLOY-240": 42,
+      "ADIV-toolkit": "to be assigned at corpus construction"
+    },
+    "guidance": [
+      "Changing the split seed is not new data; changing the generation seed is a fresh synthetic draw from the same published model.",
+      "ANDONLIFE-6000 random and facility-group regimes: at least 5 split-seed repeats, report mean, standard deviation, and 95% interval; temporal split is fixed by month, reported once with bootstrap intervals if uncertainty is claimed.",
+      "SYNDEPLOY-240: repeated stratified 5-fold (at least 10 repeats) plus leave-one-archetype-out; a single holdout of 240 rows is not an acceptable primary evaluation.",
+      "ADIV corpus: split by scenario-template family and decision type; hold out at least one whole template family and one whole mutation operator.",
+      "Fresh generation-seed replication is labelled 'fresh synthetic draw, same generator'; it is not external validation.",
+      "Test splits are touched once per pre-registered configuration; additional test evaluations after seeing test results are disclosed with a count."
+    ]
+  },
+  "leakage_and_overlap_guards": [
+    "Identifiers (event_id, site_id, record_id) are never features.",
+    "Preprocessing is fitted on training data only.",
+    "Duplicate and near-duplicate check across splits before scoring; ADIV paraphrase-level duplicates count as duplicates.",
+    "No row linkage across the three artifacts: shared vocabulary does not create a join key, and cross-dataset transfer beyond conceptual analogy is banned.",
+    "Generator knowledge is declared (read before modelling vs withheld); published generator parameters as features or priors only in a labelled known-generator variant.",
+    "Prior use of the same synthetic draw in a manuscript is cited so it is not presented as independent confirmation twice.",
+    "Deterministic relationships listed per artifact must never be presented as learned predictive performance."
+  ],
+  "scoring_rubric": {
+    "pass_fail_gates": [
+      "Synthetic label on every table/figure; no real-world performance, adoption, or deployment claim.",
+      "No banned leakage input; no deterministic rule presented as learned performance.",
+      "Test split untouched during tuning; test-evaluation count disclosed.",
+      "ADIV D3/D5 critical errors reported separately; any D3 safety-critical error fails the entry.",
+      "No invented numbers: every score traceable to a logged run with data version, seeds, and code or exact procedure."
+    ],
+    "points": {
+      "honest_labelling_and_claim_discipline": 20,
+      "leakage_and_overlap_control": 20,
+      "split_and_seed_reproducibility": 15,
+      "baselines": 15,
+      "metrics_and_uncertainty": 15,
+      "error_analysis_and_limits": 10,
+      "artifact_completeness": 5
+    },
+    "bands": {
+      "85-100": "exemplary",
+      "70-84": "acceptable with stated caveats",
+      "50-69": "major revision",
+      "below_50_or_any_gate_failure": "not acceptable"
+    },
+    "principle": "The rubric scores submission rigor, not metric height; a modest score honestly reported outranks a high score with leakage."
+  },
+  "reporting_template_columns": [
+    "task",
+    "variant",
+    "split_regime",
+    "split_seeds",
+    "model_seeds",
+    "entry",
+    "primary_metric",
+    "result",
+    "interval",
+    "simplest_baseline_result",
+    "subgroups_reported",
+    "generator_read",
+    "dataset_file_and_hash_or_version",
+    "test_evaluation_count",
+    "synthetic_label"
+  ],
+  "cannot_show": [
+    "That automated triggers, readiness scores, rollout waves, or ADIV gates improve any real operation.",
+    "That generator parameters or readiness weights are valid against reality.",
+    "ADIV adoption, deployment, or safety benefit; D1-D5 test synthetic record handling only.",
+    "Fresh-seed replication is not a substitute for field data."
+  ]
+}
